@@ -76,7 +76,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               <BookOpen className="h-6 w-6 text-white" />
             </div>
             <span className="text-xl">
-              {language === 'ar' ? 'طالب يعلم طالب' : 'Taleb Teaches Taleb'}
+              {translations.appName}
             </span>
           </div>
           <nav className="hidden md:flex items-center gap-6">
@@ -100,7 +100,7 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       {/* Hero Section */}
       <section className="container mx-auto px-4 py-20 text-center">
         <h1 className="text-5xl md:text-6xl mb-6 bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
-          {language === 'ar' ? 'طالب يعلم طالب' : 'Taleb Teaches Taleb'}
+          {translations.appName}
         </h1>
         <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto">
           {language === 'ar' 
@@ -131,8 +131,8 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
       <section id="features" className="container mx-auto px-4 py-20">
         <h2 className="text-3xl md:text-4xl text-center mb-12">
           {language === 'ar' 
-            ? 'لماذا تختار طالب يعلم طالب؟' 
-            : 'Why Choose Taleb Teaches Taleb?'
+            ? `لماذا تختار ${translations.appName}؟` 
+            : `Why Choose ${translations.appName}?`
           }
         </h2>
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -254,13 +254,13 @@ export function LandingPage({ onNavigate }: LandingPageProps) {
               <BookOpen className="h-5 w-5 text-white" />
             </div>
             <span className="text-lg">
-              {language === 'ar' ? 'طالب يعلم طالب' : 'Taleb Teaches Taleb'}
+              {translations.appName}
             </span>
           </div>
           <p className="text-gray-400 mb-4">
             {language === 'ar' 
-              ? '© 2024 طالب يعلم طالب. جميع الحقوق محفوظة.'
-              : '© 2024 Taleb Teaches Taleb. All rights reserved.'
+              ? `© 2024 ${translations.appName}. جميع الحقوق محفوظة.`
+              : `© 2024 ${translations.appName}. All rights reserved.`
             }
           </p>
           <button 

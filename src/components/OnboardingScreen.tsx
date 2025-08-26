@@ -8,7 +8,7 @@ interface OnboardingScreenProps {
 }
 
 export function OnboardingScreen({ onNavigate }: OnboardingScreenProps) {
-  const { t } = useLanguage();
+  const { language, translations } = useLanguage();
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-500 via-purple-500 to-green-500 flex flex-col">
@@ -26,12 +26,15 @@ export function OnboardingScreen({ onNavigate }: OnboardingScreenProps) {
 
         {/* Title */}
         <h1 className="text-4xl md:text-6xl font-bold mb-4">
-          {t('hero.title')}
+          {translations.appName}
         </h1>
 
         {/* Subtitle */}
         <p className="text-xl md:text-2xl mb-12 opacity-90 max-w-md">
-          {t('hero.subtitle')}
+          {language === 'ar' 
+            ? 'منصة تعليمية حديثة تربط الطلاب للتعلم معاً' 
+            : 'Modern peer-to-peer learning platform'
+          }
         </p>
 
         {/* Features Icons */}
@@ -40,19 +43,19 @@ export function OnboardingScreen({ onNavigate }: OnboardingScreenProps) {
             <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-2">
               <Users className="h-8 w-8 text-white" />
             </div>
-            <span className="text-sm">Peer Learning</span>
+            <span className="text-sm">{language === 'ar' ? 'التعلم بين الأقران' : 'Peer Learning'}</span>
           </div>
           <div className="flex flex-col items-center">
             <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-2">
               <Brain className="h-8 w-8 text-white" />
             </div>
-            <span className="text-sm">AI Tutor</span>
+            <span className="text-sm">{language === 'ar' ? 'المدرس الذكي' : 'AI Tutor'}</span>
           </div>
           <div className="flex flex-col items-center">
             <div className="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mb-2">
               <Star className="h-8 w-8 text-white" />
             </div>
-            <span className="text-sm">Top Rated</span>
+            <span className="text-sm">{language === 'ar' ? 'الأعلى تقييماً' : 'Top Rated'}</span>
           </div>
         </div>
 
@@ -62,7 +65,7 @@ export function OnboardingScreen({ onNavigate }: OnboardingScreenProps) {
           className="bg-white text-blue-600 hover:bg-gray-100 px-12 py-4 text-lg font-semibold rounded-full shadow-lg"
           onClick={() => onNavigate('register')}
         >
-          {t('common.getStarted')}
+          {language === 'ar' ? 'ابدأ الآن' : 'Get Started'}
         </Button>
 
         {/* Login Link */}
@@ -70,7 +73,7 @@ export function OnboardingScreen({ onNavigate }: OnboardingScreenProps) {
           className="mt-6 text-white/80 hover:text-white transition-colors underline"
           onClick={() => onNavigate('login')}
         >
-          {t('hero.login')}
+          {translations.login}
         </button>
       </div>
 

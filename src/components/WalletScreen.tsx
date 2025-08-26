@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Badge } from './ui/badge';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from './ui/dialog';
 import { 
   ArrowLeft, 
   Wallet, 
@@ -148,6 +148,12 @@ export function WalletScreen({ onNavigate }: WalletScreenProps) {
                   <Plus className="h-5 w-5" />
                   {translations.addFunds}
                 </DialogTitle>
+                <DialogDescription>
+                  {language === 'ar' 
+                    ? 'أضف أموالاً إلى محفظتك لحجز جلسات التدريس'
+                    : 'Add money to your wallet to book tutoring sessions'
+                  }
+                </DialogDescription>
               </DialogHeader>
               
               <div className="space-y-4">

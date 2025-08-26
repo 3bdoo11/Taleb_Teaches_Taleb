@@ -52,7 +52,14 @@ export function FeedbackScreen({ onNavigate }: FeedbackScreenProps) {
     onNavigate('dashboard');
   };
 
-  const ratingLabels = [
+  const ratingLabels = language === 'ar' ? [
+    '', // 0 stars
+    'ضعيف',
+    'مقبول', 
+    'جيد',
+    'جيد جداً',
+    'ممتاز'
+  ] : [
     '', // 0 stars
     'Poor',
     'Fair', 
@@ -92,16 +99,24 @@ export function FeedbackScreen({ onNavigate }: FeedbackScreenProps) {
               </Avatar>
               
               <div className="flex-1">
-                <h3 className="text-xl mb-1">Ahmed Hassan</h3>
-                <p className="text-muted-foreground mb-2">Mathematics Session</p>
+                <h3 className="text-xl mb-1">
+                  {language === 'ar' ? 'أحمد حسن' : 'Ahmed Hassan'}
+                </h3>
+                <p className="text-muted-foreground mb-2">
+                  {language === 'ar' ? 'جلسة رياضيات' : 'Mathematics Session'}
+                </p>
                 <Badge variant="secondary" className="bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300">
-                  Session Completed
+                  {language === 'ar' ? 'تمت الجلسة' : 'Session Completed'}
                 </Badge>
               </div>
               
               <div className="text-right">
-                <div className="text-sm text-muted-foreground">Duration</div>
-                <div className="text-lg">1 hour</div>
+                <div className="text-sm text-muted-foreground">
+                  {language === 'ar' ? 'المدة' : 'Duration'}
+                </div>
+                <div className="text-lg">
+                  {language === 'ar' ? 'ساعة واحدة' : '1 hour'}
+                </div>
               </div>
             </div>
           </CardContent>
@@ -141,7 +156,10 @@ export function FeedbackScreen({ onNavigate }: FeedbackScreenProps) {
                 <div className="space-y-2">
                   <p className="text-xl">{ratingLabels[currentRating]}</p>
                   <p className="text-sm text-muted-foreground">
-                    {currentRating} out of 5 stars
+                    {language === 'ar' 
+                      ? `${currentRating} من 5 نجوم`
+                      : `${currentRating} out of 5 stars`
+                    }
                   </p>
                 </div>
               )}
@@ -164,11 +182,17 @@ export function FeedbackScreen({ onNavigate }: FeedbackScreenProps) {
                   <RadioGroupItem value="yes" id="yes" className="peer sr-only" />
                   <Label
                     htmlFor="yes"
-                    className="flex flex-col items-center justify-center p-6 border-2 rounded-xl cursor-pointer peer-checked:border-green-600 peer-checked:bg-green-50 dark:peer-checked:bg-green-950 hover:bg-muted/50 transition-colors"
+                    className={`flex flex-col items-center justify-center p-6 border-2 rounded-xl cursor-pointer transition-colors ${
+                      recommendation === 'yes'
+                        ? 'border-green-600 bg-green-50 dark:bg-green-950/20'
+                        : 'border-border hover:bg-muted/50'
+                    }`}
                   >
                     <ThumbsUp className="h-8 w-8 mb-2 text-green-600" />
-                    <span className="text-lg">Yes</span>
-                    <span className="text-sm text-muted-foreground">I would recommend</span>
+                    <span className="text-lg">{language === 'ar' ? 'نعم' : 'Yes'}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {language === 'ar' ? 'أنصح به' : 'I would recommend'}
+                    </span>
                   </Label>
                 </div>
                 
@@ -176,11 +200,17 @@ export function FeedbackScreen({ onNavigate }: FeedbackScreenProps) {
                   <RadioGroupItem value="no" id="no" className="peer sr-only" />
                   <Label
                     htmlFor="no"
-                    className="flex flex-col items-center justify-center p-6 border-2 rounded-xl cursor-pointer peer-checked:border-red-600 peer-checked:bg-red-50 dark:peer-checked:bg-red-950 hover:bg-muted/50 transition-colors"
+                    className={`flex flex-col items-center justify-center p-6 border-2 rounded-xl cursor-pointer transition-colors ${
+                      recommendation === 'no'
+                        ? 'border-red-600 bg-red-50 dark:bg-red-950/20'
+                        : 'border-border hover:bg-muted/50'
+                    }`}
                   >
                     <ThumbsDown className="h-8 w-8 mb-2 text-red-600" />
-                    <span className="text-lg">No</span>
-                    <span className="text-sm text-muted-foreground">I wouldn't recommend</span>
+                    <span className="text-lg">{language === 'ar' ? 'لا' : 'No'}</span>
+                    <span className="text-sm text-muted-foreground">
+                      {language === 'ar' ? 'لا أنصح به' : 'I wouldn\'t recommend'}
+                    </span>
                   </Label>
                 </div>
               </div>

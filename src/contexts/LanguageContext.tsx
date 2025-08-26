@@ -1,15 +1,20 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 
 type Language = 'en' | 'ar';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
+  toggleLanguage: () => void;
   translations: Record<string, string>;
 }
 
 const translations = {
   en: {
+    // App Info
+    appName: 'Taleb Teaches Taleb',
+    joinApp: 'Join Taleb Teaches Taleb',
+    
     // Authentication
     welcomeBack: 'Welcome Back',
     loginDescription: 'Sign in to continue your learning journey',
@@ -129,6 +134,10 @@ const translations = {
     retry: 'Retry'
   },
   ar: {
+    // App Info
+    appName: 'طالب يدرّس طالب',
+    joinApp: 'انضم إلى طالب يدرّس طالب',
+    
     // Authentication
     welcomeBack: 'مرحباً بعودتك',
     loginDescription: 'سجل دخولك لمتابعة رحلة التعلم',
@@ -205,7 +214,7 @@ const translations = {
     date: 'التاريخ',
     time: 'الوقت',
     duration: 'المدة',
-    total: 'الإجمالي',
+    total: 'الإجمال��',
     proceedToPayment: 'متابعة للدفع',
 
     // Feedback
@@ -254,9 +263,20 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguage] = useState<Language>('en');
 
+  const toggleLanguage = () => {
+    setLanguage(prev => prev === 'en' ? 'ar' : 'en');
+  };
+
+  // Update HTML direction and lang attributes when language changes
+  useEffect(() => {
+    document.documentElement.setAttribute('dir', language === 'ar' ? 'rtl' : 'ltr');
+    document.documentElement.setAttribute('lang', language);
+  }, [language]);
+
   const value = {
     language,
     setLanguage,
+    toggleLanguage,
     translations: translations[language]
   };
 

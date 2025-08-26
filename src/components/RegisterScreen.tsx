@@ -107,7 +107,7 @@ export function RegisterScreen({ onNavigate }: RegisterScreenProps) {
         <Card className="w-full max-w-md shadow-xl border-0">
           <CardHeader className="text-center space-y-2">
             <CardTitle className="text-2xl bg-gradient-to-r from-blue-600 to-green-600 bg-clip-text text-transparent">
-              {language === 'ar' ? 'انضم إلى ديجيتوبيا' : 'Join Digitopia'}
+              {translations.joinApp}
             </CardTitle>
             <CardDescription>
               {language === 'ar' 
